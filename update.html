@@ -1,0 +1,14 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Schach-Mentor aktualisieren</title>
+<style>body{background:#171a1e;color:white;font:18px system-ui;margin:12vh auto;max-width:420px;padding:20px}a{display:inline-block;background:#95dfb2;color:#13271c;border-radius:12px;padding:14px;text-decoration:none}</style>
+<h2>Schach-Mentor</h2><p id="msg">Aktuelle Version wird geladen …</p><a href="./index.html#rated">Trainer öffnen</a>
+<script>
+(async()=>{
+ if('serviceWorker' in navigator){
+ const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+ await reg.update();
+ const w=reg.installing||reg.waiting;
+ if(w&&w.state!=='activated')await new Promise(resolve=>{w.addEventListener('statechange',()=>{if(['activated','redundant'].includes(w.state))resolve()});setTimeout(resolve,12000)});
+ }
+ location.replace('./index.html#rated');
+})().catch(()=>document.getElementById('msg').textContent='Aktualisierung nicht abgeschlossen. Bitte mit Internetverbindung erneut versuchen.');
+</script></html>
